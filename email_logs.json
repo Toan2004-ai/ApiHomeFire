@@ -1,0 +1,80 @@
+[
+  {
+    "id": "5a7b90a9-cf94-4fb6-97e3-2f9ee5fa4977",
+    "timestamp": "2025-11-08 16:43:02",
+    "subject": "[5a7b90a9] [ALERT] Fire/Smoke detected in home.mp4",
+    "receiver": "tranphamthaitoan.ct2004@gmail.com",
+    "detected_objects": [
+      "fire"
+    ],
+    "video_path": "D:\\refactored_fire_backend\\app\\results\\run_fbee3de23aab407480bea56b019e44e6\\fbee3de23aab407480bea56b019e44e6_home.avi",
+    "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_08a26e8fa0254b6288d21853bdd78f62.jpg",
+    "confidence_avg": 0.911,
+    "status": "sent"
+  },
+  {
+    "id": "5b025961-1be2-4419-a1ba-71f12ae43905",
+    "timestamp": "2025-11-08 17:09:57",
+    "subject": "[5b025961] [ALERT] Fire/Smoke detected in home.mp4",
+    "receiver": "tranphamthaitoan.ct2004@gmail.com",
+    "detected_objects": [
+      "fire"
+    ],
+    "video_path": "D:\\refactored_fire_backend\\app\\results\\run_94a3c5f4e692449981ea7e2f7e5003b2\\94a3c5f4e692449981ea7e2f7e5003b2_home.avi",
+    "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_1e4265aa070c4499bba49f9c41f07fbe.jpg",
+    "confidence_avg": 0.911,
+    "status": "sent"
+  },
+  {
+    "id": "462bca18-8ed9-4810-b14e-9209402d5ce2",
+    "timestamp": "2025-11-08 17:53:01",
+    "subject": "[462bca18] [ALERT] Fire detected from IP Webcam (Realtime)",
+    "receiver": "tranphamthaitoan.ct2004@gmail.com",
+    "detected_objects": [
+      "fire"
+    ],
+    "video_path": "D:\\refactored_fire_backend\\app\\uploads\\77461cc2-8829-460b-bf25-93d16bd1f415_stream_capture.mp4",
+    "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_3e29761aabd4475899a3871d113a2601.jpg",
+    "confidence_avg": 0.505,
+    "status": "sent"
+  },
+  {
+    "id": "22bb3284-c64d-466a-a965-96e709cb84d4",
+    "timestamp": "2025-11-08 17:53:32",
+    "subject": "[22bb3284] [ALERT] Fire detected from IP Webcam (Realtime)",
+    "receiver": "tranphamthaitoan.ct2004@gmail.com",
+    "detected_objects": [
+      "fire"
+    ],
+    "video_path": "D:\\refactored_fire_backend\\app\\uploads\\77461cc2-8829-460b-bf25-93d16bd1f415_stream_capture.mp4",
+    "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_990871238c3f43be81c5f69d9429d23d.jpg",
+    "confidence_avg": 0.687,
+    "status": "sent"
+  },
+  {
+    "id": "b8125b03-0f10-443e-ab33-113a03a50f49",
+    "timestamp": "2025-11-08 18:04:31",
+    "subject": "[b8125b03] [ALERT] Fire detected from IP Webcam (Realtime)",
+    "receiver": "tranphamthaitoan.ct2004@gmail.com",
+    "detected_objects": [
+      "fire"
+    ],
+    "video_path": "D:\\refactored_fire_backend\\app\\uploads\\28909efe-6776-4a6f-8b3d-fb7356762a45_segment_1.mp4",
+    "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_993093d8ba8b43ddbf6c2d45517d5d57.jpg",
+    "confidence_avg": 0.662,
+    "status": "sent"
+  },
+  {
+    "id": "9a05869b-08b4-42af-bf90-34da13812692",
+    "timestamp": "2025-11-08 18:05:03",
+    "subject": "[9a05869b] [ALERT] Fire detected from IP Webcam (Realtime)",
+    "receiver": "tranphamthaitoan.ct2004@gmail.com",
+    "detected_objects": [
+      "fire"
+    ],
+    "video_path": "D:\\refactored_fire_backend\\app\\uploads\\28909efe-6776-4a6f-8b3d-fb7356762a45_segment_1.mp4",
+    "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_3f88e592b3f14312976c47370f16f84c.jpg",
+    "confidence_avg": 0.506,
+    "status": "sent"
+  }
+]
