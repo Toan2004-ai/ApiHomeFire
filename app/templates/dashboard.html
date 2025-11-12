@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fire Detection Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --glass: rgba(255,255,255,0.06); }
+    body { background: linear-gradient(180deg,#0f172a 0%, #07133a 100%); color:#e6eef8; }
+    .card-glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .camera-frame {
+      background:#000;
+      min-height:340px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .camera-frame video, .camera-frame img { max-width:100%; height:auto; }
+    .status-badge { font-weight:600 }
+    .small-muted { color: rgba(255,255,255,0.6) }
+    input, button { outline:none !important; }
+    table td, table th { vertical-align: middle !important; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-transparent px-4 py-3">
+    <a class="navbar-brand fw-bold" href="#">🔥 FireDetect</a>
+    <div class="ms-auto small-muted">Server: <span id="server-time">--:--:--</span></div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="row g-3">
+
+      <!-- Left panel -->
+      <div class="col-12 col-lg-8">
+        <div class="card card-glass p-3 mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0">Camera trực tiếp</h5>
+            <span id="alarm-badge" class="badge bg-secondary status-badge">Chưa bắt đầu</span>
+          </div>
+
+          <!-- Input URL -->
+          <form id="form-detect" class="d-flex gap-2 mb-3">
+            <input type="text" id="stream-url" class="form-control"
+                   placeholder="Nhập URL IP Webcam (vd: http://192.168.x.x:8080/video)" required>
+            <button type="submit" class="btn btn-danger">Phát hiện</button>
+          </form>
+
+          <!-- Live stream -->
+          <div class="camera-frame rounded">
+            <img id="live-frame" src="/static/placeholder.jpg" alt="Live camera frame">
+          </div>
+
+          <div class="mt-2 d-flex gap-2">
+            <button id="btn-stop" class="btn btn-outline-light btn-sm">Dừng</button>
+            <div class="ms-auto small-muted align-self-center">Cập nhật: <span id="last-updated">—</span></div>
+          </div>
+        </div>
+
+        <div class="card card-glass p-3">
+          <h6>Kết quả phân tích sau khi dừng stream</h6>
+          <div id="final-result" class="small-muted">Chưa có dữ liệu</div>
+        </div>
+      </div>
+
+      <!-- Right panel -->
+      <div class="col-12 col-lg-4">
+        <div class="card card-glass p-3 mb-3">
+          <h6>Trạng thái</h6>
+          <div>Frames xử lý: <span id="stat-frames">0</span></div>
+          <div>Độ tin cậy TB: <span id="stat-conf">—</span></div>
+          <div>Phát hiện: <span id="stat-objects">—</span></div>
+        </div>
+
+        <div class="card card-glass p-3">
+          <h6>Log phát hiện</h6>
+          <div class="table-responsive" style="max-height:220px;">
+            <table class="table table-dark table-sm table-striped align-middle mb-0">
+              <thead><tr><th>#</th><th>Label</th><th>Conf</th><th>Time</th></tr></thead>
+              <tbody id="detections-log">
+                <tr><td colspan="4" class="text-center small-muted">Chưa có dữ liệu</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center small-muted py-3">
+    © <span id="year"></span> FireDetect • Dashboard
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const badge = document.getElementById('alarm-badge');
+    const finalResult = document.getElementById('final-result');
+    const detectionsLog = document.getElementById('detections-log');
+    const confStat = document.getElementById('stat-conf');
+    const framesStat = document.getElementById('stat-frames');
+    const objStat = document.getElementById('stat-objects');
+    const liveFrame = document.getElementById('live-frame');
+    const lastUpdated = document.getElementById('last-updated');
+
+    let detecting = false;
+    let refreshTimer;
+
+    // Đồng hồ thời gian
+    setInterval(() => {
+      document.getElementById('server-time').textContent = new Date().toLocaleTimeString();
+    }, 1000);
+
+    // Gửi form phát hiện
+    document.getElementById('form-detect').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (detecting) return alert("Đang phát hiện...");
+
+      const streamUrl = document.getElementById('stream-url').value.trim();
+      if (!streamUrl) return alert("Vui lòng nhập URL camera.");
+      detecting = true;
+
+      badge.className = 'badge bg-info status-badge';
+      badge.textContent = 'Đang phát hiện...';
+      finalResult.textContent = 'Đang xử lý...';
+      detectionsLog.innerHTML = '';
+      confStat.textContent = '—';
+      framesStat.textContent = '0';
+      objStat.textContent = '—';
+
+      // Hiển thị luồng camera
+      liveFrame.src = streamUrl;
+
+      try {
+        const formData = new FormData();
+        formData.append('stream_url', streamUrl);
+
+        const res = await fetch('/stream/detect', { method: 'POST', body: formData });
+        if (!res.ok) throw new Error('Lỗi kết nối API /stream/detect');
+
+        const json = await res.json();
+
+        // Cập nhật kết quả
+        badge.className = 'badge bg-success status-badge';
+        badge.textContent = 'Hoàn tất';
+
+        finalResult.innerHTML = `
+          <div><strong>ID:</strong> ${json.id}</div>
+          <div><strong>Đối tượng:</strong> ${json.detected_objects?.join(', ') || '—'}</div>
+          <div><strong>Độ tin cậy TB:</strong> ${json.confidence_avg?.toFixed(3) || '—'}</div>
+          <div><strong>Độ tin cậy cao nhất:</strong> ${json.confidence_max?.toFixed(3) || '—'}</div>
+          <div><strong>Video kết quả:</strong>
+            <a href="${json.output_video_path || '#'}" target="_blank">Xem</a>
+          </div>
+        `;
+
+        detectionsLog.innerHTML = '';
+        if (json.fire_timeline?.length) {
+          json.fire_timeline.forEach((t, i) => {
+            detectionsLog.innerHTML += `
+              <tr>
+                <td>${i + 1}</td>
+                <td>Fire</td>
+                <td>${json.confidence_max?.toFixed(3)}</td>
+                <td>${t.start} - ${t.end}</td>
+              </tr>`;
+          });
+        } else {
+          detectionsLog.innerHTML = '<tr><td colspan="4" class="text-center small-muted">Không phát hiện cháy</td></tr>';
+        }
+
+        confStat.textContent = json.confidence_avg?.toFixed(3) || '—';
+        framesStat.textContent = json.frames_processed || '—';
+        objStat.textContent = json.detected_objects?.join(', ') || '—';
+        lastUpdated.textContent = new Date().toLocaleTimeString();
+
+      } catch (err) {
+        console.error(err);
+        badge.className = 'badge bg-danger status-badge';
+        badge.textContent = 'Lỗi';
+        finalResult.textContent = 'Không thể phát hiện (kiểm tra backend hoặc URL camera).';
+      }
+
+      detecting = false;
+    });
+
+    // Nút dừng
+    document.getElementById('btn-stop').addEventListener('click', () => {
+      detecting = false;
+      badge.className = 'badge bg-secondary status-badge';
+      badge.textContent = 'Đã dừng';
+      if (refreshTimer) clearInterval(refreshTimer);
+      liveFrame.src = '/static/placeholder.jpg';
+    });
+  </script>
+</body>
+</html>
