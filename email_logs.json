@@ -115,5 +115,96 @@
     "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_cead4a86f93b4965a9c98eb8771f7b7f.jpg",
     "confidence_avg": 0.54,
     "status": "sent"
+  },
+  {
+    "id": "4c8e52b8-032e-458c-9de4-3f5299536c6f",
+    "timestamp": "2025-11-12 16:50:13",
+    "subject": "[4c8e52b8] [ALERT] Fire detected from IP Webcam (Realtime)",
+    "receiver": "tranphamthaitoan.ct2004@gmail.com",
+    "detected_objects": [
+      "fire"
+    ],
+    "video_path": "D:\\refactored_fire_backend\\app\\uploads\\8bbb6aec-b7b5-4183-8470-77bfc0c64122_segment_1.mp4",
+    "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_a36e0249198b450aaa585df5f00dff82.jpg",
+    "confidence_avg": 0.438,
+    "status": "sent"
+  },
+  {
+    "id": "4d5bf300-fbca-44cf-a3e6-082f844b3dca",
+    "timestamp": "2025-11-12 16:50:21",
+    "subject": "[4d5bf300] [ALERT] Fire detected from IP Webcam (Realtime)",
+    "receiver": "tranphamthaitoan.ct2004@gmail.com",
+    "detected_objects": [
+      "fire"
+    ],
+    "video_path": "D:\\refactored_fire_backend\\app\\uploads\\55600da7-95b5-4bee-921e-e7b884109d16_segment_1.mp4",
+    "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_e514a770c5614828a80bcdf56a972be5.jpg",
+    "confidence_avg": 0.343,
+    "status": "sent"
+  },
+  {
+    "id": "b22157dd-50f9-4ca0-a7f5-1ecdcb2dd9a6",
+    "timestamp": "2025-11-12 16:51:02",
+    "subject": "[b22157dd] [ALERT] Fire detected from IP Webcam (Realtime)",
+    "receiver": "tranphamthaitoan.ct2004@gmail.com",
+    "detected_objects": [
+      "fire"
+    ],
+    "video_path": "D:\\refactored_fire_backend\\app\\uploads\\55600da7-95b5-4bee-921e-e7b884109d16_segment_1.mp4",
+    "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_fa510a8ad4714f56b84dcd417a362776.jpg",
+    "confidence_avg": 0.55,
+    "status": "sent"
+  },
+  {
+    "id": "96ed4544-b805-434a-bdad-e4c76b0954c2",
+    "timestamp": "2025-11-12 16:51:34",
+    "subject": "[96ed4544] [ALERT] Fire detected from IP Webcam (Realtime)",
+    "receiver": "tranphamthaitoan.ct2004@gmail.com",
+    "detected_objects": [
+      "fire"
+    ],
+    "video_path": "D:\\refactored_fire_backend\\app\\uploads\\55600da7-95b5-4bee-921e-e7b884109d16_segment_2.mp4",
+    "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_6755fb3b6af3410db51e090b0b37e39d.jpg",
+    "confidence_avg": 0.631,
+    "status": "sent"
+  },
+  {
+    "id": "ee2a6f9d-e75c-4155-b319-9ddb202f04a4",
+    "timestamp": "2025-11-12 17:46:41",
+    "subject": "[ee2a6f9d] [ALERT] Fire/Smoke detected in home.mp4",
+    "receiver": "tranphamthaitoan.ct2004@gmail.com",
+    "detected_objects": [
+      "fire"
+    ],
+    "video_path": "D:\\refactored_fire_backend\\app\\results\\run_9d9be60f922849b2ba02a46c964284b9\\9d9be60f922849b2ba02a46c964284b9_home.avi",
+    "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_52d74c8e445643f1a6ca57d066c78515.jpg",
+    "confidence_avg": 0.911,
+    "status": "sent"
+  },
+  {
+    "id": "9423c1bf-7fac-4a58-8677-c7ea0a178935",
+    "timestamp": "2025-11-12 17:50:31",
+    "subject": "[9423c1bf] [ALERT] Fire/Smoke detected in home.mp4",
+    "receiver": "tranphamthaitoan.ct2004@gmail.com",
+    "detected_objects": [
+      "fire"
+    ],
+    "video_path": "D:\\refactored_fire_backend\\app\\results\\run_c7041e7931b349e2b7dbd5f82d745750\\c7041e7931b349e2b7dbd5f82d745750_home.avi",
+    "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_7758ec1cf7a94452aeeb0429df68ee55.jpg",
+    "confidence_avg": 0.911,
+    "status": "sent"
+  },
+  {
+    "id": "33c4a8d5-7dfa-47aa-8f83-c687e8c92e2e",
+    "timestamp": "2025-11-12 18:46:45",
+    "subject": "[33c4a8d5] [ALERT] Fire/Smoke detected in home.mp4",
+    "receiver": "tranphamthaitoan.ct2004@gmail.com",
+    "detected_objects": [
+      "fire"
+    ],
+    "video_path": "D:\\refactored_fire_backend\\app\\results\\run_b1ff72fa4d8d416e9909996a87f20fcf\\b1ff72fa4d8d416e9909996a87f20fcf_home.avi",
+    "snapshot_path": "D:\\refactored_fire_backend\\app\\results\\snapshot_3462ab1f5aa141428d576f9541f6b262.jpg",
+    "confidence_avg": 0.911,
+    "status": "sent"
   }
 ]
